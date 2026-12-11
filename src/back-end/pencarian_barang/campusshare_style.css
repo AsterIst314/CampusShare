@@ -1,0 +1,232 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: #f6f8fa;
+    color: #24292f;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header */
+.navbar {
+    background-color: #24292f;
+    color: #ffffff;
+    padding: 20px 0;
+    margin-bottom: 24px;
+}
+
+.navbar h1 {
+    font-size: 24px;
+    margin-bottom: 4px;
+}
+
+.navbar span {
+    font-size: 14px;
+    color: #8c959f;
+}
+
+/* Filter Box */
+.filter-box {
+    background: #ffffff;
+    border: 1px solid #d0d7de;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 24px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+
+.filter-grid {
+    display: grid;
+    grid-template-columns: 2fr 1.2fr 1.2fr auto;
+    gap: 14px;
+    align-items: end;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #24292f;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid #d0d7de;
+    border-radius: 6px;
+    font-size: 14px;
+    background-color: #f6f8fa;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #0969da;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(9, 105, 218, 0.15);
+}
+
+.btn-cari {
+    background-color: #1f883d;
+    color: #ffffff;
+    border: none;
+    padding: 10px 22px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-cari:hover {
+    background-color: #1a7f37;
+}
+
+/* Loading */
+.loading {
+    text-align: center;
+    padding: 12px;
+    color: #0969da;
+    font-weight: 600;
+}
+
+/* Grid Katalog */
+.katalog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 18px;
+    margin-bottom: 40px;
+}
+
+.card-barang {
+    background: #ffffff;
+    border: 1px solid #d0d7de;
+    border-radius: 8px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.tag-kategori {
+    font-size: 12px;
+    font-weight: 600;
+    color: #0969da;
+    background: #ddf4ff;
+    padding: 3px 8px;
+    border-radius: 12px;
+}
+
+.tag-kondisi {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 12px;
+}
+
+.tag-kondisi.baru { background: #dafbe1; color: #116329; }
+.tag-kondisi.baik { background: #fff8c5; color: #9a6700; }
+.tag-kondisi.layak-pakai { background: #ffebe9; color: #cf222e; }
+
+.card-barang h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.deskripsi {
+    font-size: 14px;
+    color: #57606a;
+    margin-bottom: 16px;
+    line-height: 1.4;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 12px;
+    border-top: 1px solid #eaeef2;
+}
+
+.stok {
+    font-size: 13px;
+    color: #57606a;
+}
+
+.btn-pinjam {
+    background-color: #0969da;
+    color: #ffffff;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-pinjam:hover {
+    background-color: #0860ca;
+}
+
+/* Empty State (Barang Tidak Ditemukan) */
+.empty-state {
+    grid-column: 1 / -1;
+    background: #ffffff;
+    border: 1px dashed #d0d7de;
+    border-radius: 8px;
+    padding: 48px 20px;
+    text-align: center;
+}
+
+.empty-icon {
+    font-size: 40px;
+    margin-bottom: 12px;
+}
+
+.empty-state h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.empty-state p {
+    color: #57606a;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.btn-reset {
+    background-color: #f6f8fa;
+    border: 1px solid #d0d7de;
+    color: #24292f;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-reset:hover {
+    background-color: #eaeef2;
+}
+
+@media (max-width: 768px) {
+    .filter-grid {
+        grid-template-columns: 1fr;
+    }
+}
