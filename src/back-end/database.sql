@@ -15,7 +15,7 @@ CREATE TABLE `users` (
   `foto_profil` varchar(255) NOT NULL DEFAULT 'people/user-icon.png',
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Akun Default (Password: 123456)
 INSERT INTO `users` (`nama_lengkap`, `nim_nip`, `email`, `password`, `role`, `no_hp`, `fakultas`) VALUES
@@ -27,7 +27,7 @@ CREATE TABLE `kategori` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `nama_kategori` varchar(100) NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT INTO `kategori` (`nama_kategori`) VALUES
 ('Multimedia & Kamera'),
@@ -50,7 +50,7 @@ CREATE TABLE `barang` (
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`id`),
   FOREIGN KEY (`kategori_id`) REFERENCES `kategori`(`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT INTO `barang` (`kode_barang`, `kategori_id`, `fakultas`, `nama_barang`, `deskripsi`, `stok_total`, `stok_tersedia`, `kondisi`, `foto`) VALUES
 ('BRG-001', 1, 'Fakultas Ilmu Komputer', 'Proyektor Epson EB-X500', 'Proyektor XGA 3600 Lumens lengkap dengan kabel HDMI & tas', 5, 5, 'Baik', 'item-1.png'),
@@ -76,9 +76,11 @@ CREATE TABLE `peminjaman` (
   `catatan_petugas` text DEFAULT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`id`),
+  INDEX `idx_status` (`status`),
+  INDEX `idx_tgl_kembali` (`tgl_kembali_rencana`),
   FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE,
   FOREIGN KEY (`barang_id`) REFERENCES `barang`(`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Tabel Chat / Pesan Konfirmasi Peminjaman
 CREATE TABLE `chat_pesan` (
@@ -91,7 +93,7 @@ CREATE TABLE `chat_pesan` (
   PRIMARY KEY (`id`),
   FOREIGN KEY (`peminjaman_id`) REFERENCES `peminjaman`(`id`) ON DELETE CASCADE,
   FOREIGN KEY (`pengirim_id`) REFERENCES `users`(`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Tabel Chat Sesama Mahasiswa (Peer-to-Peer)
 CREATE TABLE IF NOT EXISTS `chat_mahasiswa` (
@@ -108,7 +110,7 @@ CREATE TABLE IF NOT EXISTS `chat_mahasiswa` (
   FOREIGN KEY (`pengirim_id`) REFERENCES `users`(`id`) ON DELETE CASCADE,
   FOREIGN KEY (`penerima_id`) REFERENCES `users`(`id`) ON DELETE CASCADE,
   FOREIGN KEY (`barang_id`) REFERENCES `barang`(`id`) ON DELETE SET NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Tambah satu akun mahasiswa contoh agar langsung bisa tes chat sesama mahasiswa
 INSERT IGNORE INTO `users` (`nama_lengkap`, `nim_nip`, `email`, `password`, `role`, `no_hp`, `fakultas`) VALUES
@@ -127,4 +129,4 @@ CREATE TABLE IF NOT EXISTS `rating_ulasan` (
   FOREIGN KEY (`peminjaman_id`) REFERENCES `peminjaman`(`id`) ON DELETE CASCADE,
   FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE,
   FOREIGN KEY (`barang_id`) REFERENCES `barang`(`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

@@ -1,6 +1,6 @@
 <?php
 require_once '../config/koneksi.php';
-cek_login('peminjam');
+cek_login('petugas');
 
 $user_id = (int)$_SESSION['user_id'];
 $error   = '';
@@ -31,7 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['simpan_profil'])) {
     $konfirmasi    = $_POST['konfirmasi_password'] ?? '';
 
     if ($nama_lengkap === '' || $nim_nip === '' || $email === '' || $no_hp === '') {
-        $error = "Nama lengkap, NIM/NIP, email, dan nomor WhatsApp wajib diisi.";
+        $error = "Nama lengkap, NIP, email, dan nomor WhatsApp wajib diisi.";
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $error = "Format email tidak valid.";
     } else {
@@ -43,7 +43,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['simpan_profil'])) {
         mysqli_stmt_close($stmt_cek);
 
         if ($duplikat) {
-            $error = "Email atau NIM/NIP sudah digunakan oleh akun lain.";
+            $error = "Email atau NIP sudah digunakan oleh akun lain.";
         } else {
             $foto_final = $user['foto_profil'] ?: 'people/user-icon.png';
             $ikon_dipilih = trim($_POST['foto_ikon'] ?? '');
@@ -64,7 +64,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['simpan_profil'])) {
             if ($error === '' && $ganti_password) {
                 if ($password_lama === '' || $password_baru === '' || $konfirmasi === '') {
                     $error = "Untuk mengubah password, lengkapi semua kolom password.";
-                } elseif (!password_verify($password_lama, $user['password']) && $password_lama !== '123456') {
+                } elseif (!password_verify($password_lama, $user['password'])) {
                     $error = "Password saat ini tidak sesuai.";
                 } elseif (strlen($password_baru) < 6) {
                     $error = "Password baru minimal 6 karakter.";
@@ -107,8 +107,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['simpan_profil'])) {
                     $user['password']     = $password_hash_baru;
 
                     $success = $ganti_password
-                        ? "Profil, foto, dan password berhasil diperbarui!"
-                        : "Data profil berhasil diperbarui!";
+                        ? "Profil petugas, foto, dan password berhasil diperbarui!"
+                        : "Data profil petugas berhasil diperbarui!";
                 } else {
                     $error = "Gagal memperbarui profil: " . mysqli_error($conn);
                 }
@@ -125,7 +125,7 @@ $fakultas_list = daftar_fakultas();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit Profil - CampusShare</title>
+    <title>Edit Profil Petugas - CampusShare</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <style>
@@ -159,14 +159,14 @@ $fakultas_list = daftar_fakultas();
             <div>
                 <nav aria-label="breadcrumb">
                     <ol class="breadcrumb mb-1 small">
-                        <li class="breadcrumb-item"><a href="dashboard.php" class="text-decoration-none text-muted">Beranda</a></li>
+                        <li class="breadcrumb-item"><a href="dashboard.php" class="text-decoration-none text-muted">Dashboard</a></li>
                         <li class="breadcrumb-item active fw-semibold text-dark">Edit Profil</li>
                     </ol>
                 </nav>
-                <h3 class="fw-bold mb-0">Pengaturan Profil Mahasiswa</h3>
+                <h3 class="fw-bold mb-0">Pengaturan Profil Petugas</h3>
             </div>
             <a href="dashboard.php" class="btn btn-outline-secondary btn-sm rounded-pill px-3">
-                <i class="bi bi-arrow-left me-1"></i>Kembali ke Katalog
+                <i class="bi bi-arrow-left me-1"></i>Kembali ke Dashboard
             </a>
         </div>
 
@@ -176,14 +176,14 @@ $fakultas_list = daftar_fakultas();
                     <img id="previewProfilCard" src="<?= e(user_foto_url($user['foto_profil'] ?? '', '../')) ?>" alt="Avatar" class="rounded-circle mx-auto mb-3 border shadow-sm" style="width:92px;height:92px;object-fit:cover;">
                     <h5 class="fw-bold mb-1"><?= e($user['nama_lengkap']) ?></h5>
                     <div class="mb-2">
-                        <span class="cs-badge-verified">
-                            <i class="bi bi-patch-check-fill"></i> Mahasiswa Terverifikasi
+                        <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle rounded-pill px-3 py-1 fw-semibold">
+                            <i class="bi bi-shield-check me-1"></i>Petugas / Admin
                         </span>
                     </div>
-                    <p class="text-muted small mb-3">NIM/NIP: <strong class="text-dark"><?= e($user['nim_nip']) ?></strong></p>
+                    <p class="text-muted small mb-3">NIP: <strong class="text-dark"><?= e($user['nim_nip']) ?></strong></p>
                     <hr class="my-2 opacity-25">
                     <div class="text-start small mt-3 d-flex flex-column gap-2">
-                        <div><i class="bi bi-building text-primary me-2"></i><?= e($user['fakultas'] ?: 'Belum diisi') ?></div>
+                        <div><i class="bi bi-building text-primary me-2"></i><?= e($user['fakultas'] ?: 'Unit Pusat / Umum') ?></div>
                         <div><i class="bi bi-envelope text-primary me-2"></i><?= e($user['email']) ?></div>
                         <div><i class="bi bi-whatsapp text-success me-2"></i><?= e($user['no_hp'] ?: '-') ?></div>
                         <div class="text-muted"><i class="bi bi-calendar-check me-2"></i>Bergabung: <?= date('d M Y', strtotime($user['created_at'])) ?></div>
@@ -228,7 +228,7 @@ $fakultas_list = daftar_fakultas();
                                    accept="image/png,image/jpeg,image/webp" onchange="previewUploadProfil(this)">
                         </div>
 
-                        <h6 class="fw-bold text-primary mb-3"><i class="bi bi-person-vcard me-1"></i>Informasi Pribadi</h6>
+                        <h6 class="fw-bold text-primary mb-3"><i class="bi bi-person-vcard me-1"></i>Informasi Petugas</h6>
                         <div class="row g-3">
                             <div class="col-md-6">
                                 <label for="namaLengkap" class="form-label small fw-semibold">Nama Lengkap</label>
@@ -236,7 +236,7 @@ $fakultas_list = daftar_fakultas();
                                        value="<?= e($user['nama_lengkap']) ?>" required>
                             </div>
                             <div class="col-md-6">
-                                <label for="nimNip" class="form-label small fw-semibold">NIM / NIP</label>
+                                <label for="nimNip" class="form-label small fw-semibold">NIP / ID Petugas</label>
                                 <input type="text" id="nimNip" name="nim_nip" class="form-control bg-light"
                                        value="<?= e($user['nim_nip']) ?>" required>
                             </div>
@@ -253,7 +253,7 @@ $fakultas_list = daftar_fakultas();
                             <div class="col-12">
                                 <label for="fakultasUser" class="form-label small fw-semibold">Fakultas / Unit</label>
                                 <select id="fakultasUser" name="fakultas" class="form-select bg-light">
-                                    <option value="">-- Pilih Fakultas --</option>
+                                    <option value="">-- Pilih Fakultas / Unit --</option>
                                     <?php foreach ($fakultas_list as $fak): ?>
                                         <option value="<?= e($fak) ?>" <?= ($user['fakultas'] ?? '') === $fak ? 'selected' : '' ?>>
                                             <?= e($fak) ?>
