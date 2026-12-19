@@ -256,3 +256,60 @@ body {
 .cs-search-bar-pill .form-select:focus {
     box-shadow: none;
 }
+
+/* Category Tiles */
+.cs-cat-tile {
+    background-color: #FFFFFF;
+    border: 1px solid var(--cs-border);
+    border-radius: 14px;
+    padding: 1.15rem 0.85rem;
+    text-align: center;
+    text-decoration: none;
+    color: var(--cs-text);
+    display: block;
+    transition: all 0.2s ease;
+}
+
+.cs-cat-tile:hover {
+    border-color: var(--cs-primary);
+    background-color: var(--cs-primary-soft);
+    transform: translateY(-2px);
+}
+
+.cs-cat-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background-color: var(--cs-primary-soft);
+    color: var(--cs-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    margin-bottom: 0.6rem;
+}
+
+/* Sort Pills */
+.cs-sort-pill {
+    display: inline-block;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--cs-text-muted);
+    background-color: #FFFFFF;
+    border: 1px solid var(--cs-border);
+    transition: all 0.15s ease;
+}
+
+.cs-sort-pill:hover {
+    color: var(--cs-primary);
+    border-color: var(--cs-primary-border);
+}
+
+.cs-sort-pill.active {
+    background-color: var(--cs-primary);
+    border-color: var(--cs-primary);
+    color: #FFFFFF;
+}
