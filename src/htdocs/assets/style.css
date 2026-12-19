@@ -313,3 +313,30 @@ body {
     border-color: var(--cs-primary);
     color: #FFFFFF;
 }
+
+/* Footer */
+.cs-footer {
+    background-color: #FFFFFF;
+    border-top: 1px solid var(--cs-border);
+    color: var(--cs-text-muted);
+    padding: 3rem 0 1.75rem;
+    margin-top: 4rem;
+}
+
+.cs-footer a {
+    color: var(--cs-text-muted);
+    text-decoration: none;
+    font-size: 0.88rem;
+}
+
+.cs-footer a:hover {
+    color: var(--cs-primary);
+}
+
+/* CTA Banner */
+.cs-cta-banner {
+    background: linear-gradient(135deg, #1D63ED 0%, #154EC4 100%);
+    border-radius: 20px;
+    color: #FFFFFF;
+    padding: 2.5rem 2rem;
+}
