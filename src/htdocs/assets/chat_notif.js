@@ -92,7 +92,9 @@
 
                 const perTrx = data.per_transaksi || {};
                 const totalTrxUnread = parseInt(data.total_unread || 0, 10);
+                const maxTrxId = parseInt(data.max_unread_id || 0, 10);
                 const mhsUnread = parseInt(data.mhs_unread || 0, 10);
+                const mhsMaxId = parseInt(data.mhs_max_id || 0, 10);
 
                 // Update titik merah pada setiap tombol Chat Transaksi
                 document.querySelectorAll('[data-chat-trx-dot]').forEach(dotEl => {
@@ -124,6 +126,31 @@
                     } else {
                         navMhsDot.classList.add('d-none');
                     }
+                }
+
+                // Cek apakah ada pesan baru masuk sejak pengecekan terakhir
+                let adaPesanBaru = false;
+                let jenisPesan = '';
+
+                if (lastNotifiedTrxMaxId === null) {
+                    lastNotifiedTrxMaxId = maxTrxId;
+                } else if (maxTrxId > lastNotifiedTrxMaxId) {
+                    lastNotifiedTrxMaxId = maxTrxId;
+                    adaPesanBaru = true;
+                    jenisPesan = 'Pesan baru pada Chat Transaksi';
+                }
+
+                if (lastNotifiedMhsMaxId === null) {
+                    lastNotifiedMhsMaxId = mhsMaxId;
+                } else if (mhsMaxId > lastNotifiedMhsMaxId) {
+                    lastNotifiedMhsMaxId = mhsMaxId;
+                    adaPesanBaru = true;
+                    jenisPesan = 'Pesan baru di Chat Mahasiswa';
+                }
+
+                if (adaPesanBaru) {
+                    window.playChatNotifSound();
+                    showToastNotif('Notifikasi Chat Masuk', jenisPesan);
                 }
             })
             .catch(() => { });
