@@ -28,3 +28,88 @@ body {
     color: var(--cs-text);
     -webkit-font-smoothing: antialiased;
 }
+
+/* Navbar */
+.cs-navbar {
+    background-color: var(--cs-surface);
+    border-bottom: 1px solid var(--cs-border);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    padding-top: 0.65rem;
+    padding-bottom: 0.65rem;
+}
+
+.cs-navbar .navbar-brand {
+    color: var(--cs-text);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.cs-navbar .navbar-brand img {
+    height: 30px;
+    width: auto;
+    object-fit: contain;
+}
+
+.cs-badge-verified {
+    background-color: var(--cs-primary-soft);
+    color: var(--cs-primary);
+    border: 1px solid var(--cs-primary-border);
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.cs-navbar .nav-link {
+    color: var(--cs-text-muted);
+    font-weight: 500;
+    font-size: 0.9rem;
+    padding: 0.45rem 0.9rem !important;
+    border-radius: 999px;
+    transition: all 0.2s ease;
+}
+
+.cs-navbar .nav-link:hover {
+    color: var(--cs-primary);
+    background-color: var(--cs-primary-soft);
+}
+
+.cs-navbar .nav-link.active {
+    color: var(--cs-primary) !important;
+    background-color: var(--cs-primary-soft);
+    font-weight: 600;
+}
+
+.cs-user-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.25rem 0.75rem 0.25rem 0.3rem;
+    background-color: var(--cs-bg);
+    border: 1px solid var(--cs-border);
+    border-radius: 999px;
+    color: var(--cs-text);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.cs-user-chip:hover {
+    border-color: var(--cs-primary-border);
+    background-color: var(--cs-primary-soft);
+    color: var(--cs-primary);
+}
+
+.cs-user-chip img {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    object-fit: cover;
+}
