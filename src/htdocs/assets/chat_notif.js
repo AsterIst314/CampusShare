@@ -82,4 +82,50 @@
             setTimeout(() => toast.remove(), 300);
         }, 4500);
     }
+
+    window.refreshChatNotifications = function () {
+        const apiUrl = window.CS_NOTIF_API || '../api/chat_transaksi.php?unread_summary=1';
+        fetch(apiUrl)
+            .then(r => r.json())
+            .then(data => {
+                if (!data || data.status !== 'success') return;
+
+                const perTrx = data.per_transaksi || {};
+                const totalTrxUnread = parseInt(data.total_unread || 0, 10);
+                const mhsUnread = parseInt(data.mhs_unread || 0, 10);
+
+                // Update titik merah pada setiap tombol Chat Transaksi
+                document.querySelectorAll('[data-chat-trx-dot]').forEach(dotEl => {
+                    const pid = dotEl.getAttribute('data-chat-trx-dot');
+                    const count = parseInt(perTrx[pid] || 0, 10);
+                    if (count > 0) {
+                        dotEl.classList.remove('d-none');
+                        dotEl.title = count + ' pesan belum dibaca';
+                    } else {
+                        dotEl.classList.add('d-none');
+                    }
+                });
+
+                // Update titik merah di menu navbar (Tiket QR & Riwayat / Data Peminjaman)
+                const navTrxDot = document.getElementById('navTrxUnreadDot');
+                if (navTrxDot) {
+                    if (totalTrxUnread > 0) {
+                        navTrxDot.classList.remove('d-none');
+                    } else {
+                        navTrxDot.classList.add('d-none');
+                    }
+                }
+
+                // Update titik merah di menu navbar Chat Mahasiswa
+                const navMhsDot = document.getElementById('navMhsUnreadDot');
+                if (navMhsDot) {
+                    if (mhsUnread > 0) {
+                        navMhsDot.classList.remove('d-none');
+                    } else {
+                        navMhsDot.classList.add('d-none');
+                    }
+                }
+            })
+            .catch(() => { });
+    };
 })();
