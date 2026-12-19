@@ -155,4 +155,9 @@
             })
             .catch(() => { });
     };
+
+    document.addEventListener('DOMContentLoaded', function () {
+        window.refreshChatNotifications();
+        setInterval(window.refreshChatNotifications, 3000);
+    });
 })();
