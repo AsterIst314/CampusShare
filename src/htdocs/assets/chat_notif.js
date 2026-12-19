@@ -56,4 +56,30 @@
             osc2.stop(now + 0.44);
         } catch (e) { }
     };
+
+    function showToastNotif(title, bodyText) {
+        let container = document.getElementById('csNotifToastContainer');
+        if (!container) {
+            container = document.createElement('div');
+            container.id = 'csNotifToastContainer';
+            container.style.cssText = 'position:fixed;bottom:20px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:8px;max-width:320px;';
+            document.body.appendChild(container);
+        }
+        const toast = document.createElement('div');
+        toast.className = 'bg-dark text-white px-3 py-2 rounded-3 shadow-lg border border-secondary d-flex align-items-start gap-2';
+        toast.style.cssText = 'animation: fadeIn 0.25s ease; font-size: 0.85rem;';
+        toast.innerHTML = `
+            <span class="badge bg-danger rounded-circle p-1 mt-1" style="width:10px;height:10px;"></span>
+            <div class="flex-grow-1">
+                <div class="fw-bold">${title}</div>
+                <div class="text-white-50 small">${bodyText}</div>
+            </div>
+        `;
+        container.appendChild(toast);
+        setTimeout(() => {
+            toast.style.opacity = '0';
+            toast.style.transition = 'opacity 0.3s';
+            setTimeout(() => toast.remove(), 300);
+        }, 4500);
+    }
 })();
