@@ -214,3 +214,45 @@ body {
     border-radius: 999px;
     backdrop-filter: blur(4px);
 }
+
+/* Hero Section */
+.cs-hero {
+    background: linear-gradient(180deg, #EFF6FF 0%, #F8FAFC 100%);
+    padding: 3.75rem 0 3rem;
+    border-bottom: 1px solid var(--cs-border);
+}
+
+.cs-trust-pill {
+    background-color: #FFFFFF;
+    border: 1px solid var(--cs-border);
+    color: var(--cs-text);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.cs-search-bar-pill {
+    background-color: #FFFFFF;
+    border: 1px solid var(--cs-border);
+    border-radius: 16px;
+    padding: 0.55rem;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+.cs-search-bar-pill .form-control,
+.cs-search-bar-pill .form-select {
+    border: none;
+    box-shadow: none;
+    background-color: transparent;
+    font-size: 0.92rem;
+}
+
+.cs-search-bar-pill .form-control:focus,
+.cs-search-bar-pill .form-select:focus {
+    box-shadow: none;
+}
